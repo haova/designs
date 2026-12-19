@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAOVA // ARMORY LAB — Visual Ordnance &amp; Civitai LoRA Forge</title>
+  <meta name="description" content="Neo-Tokyo Cyber-Kinetic Armory Lab of @haova on Civitai. Explore 4 production Krea 2 / MOSS Image LoRA modules, a live weight calibration bench, and 30,182+ reactions of visual firepower." />
+  <meta name="theme-color" content="#050608" />
+
+  <!-- Google Fonts: Syne + Chakra Petch + Space Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-blueprint" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Scroll Telemetry Progress Bar -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Toast Notification HUD -->
+  <div class="hud-toast" id="hudToast" role="status" aria-live="polite">
+    <span class="hud-toast__dot"></span>
+    <span class="hud-toast__text" id="hudToastText">COPIED TO CLIPBOARD</span>
+  </div>
+
+  <!-- =========================================================
+       TOP TACTICAL HUD NAVIGATION
+  ========================================================= -->
+  <header class="hud-header" id="top">
+    <div class="hud-header__inner">
+      <a href="#top" class="brand-mark" aria-label="HAOVA Armory Lab Home">
+        <span class="brand-mark__hex" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="currentColor" stroke-width="2" />
+            <path d="M12 11V25M24 11V25M12 18H24" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" />
+          </svg>
+        </span>
+        <span class="brand-mark__copy">
+          <span class="brand-mark__title">HAOVA<span class="accent-slash">//</span>ARMORY</span>
+          <span class="brand-mark__sub font-mono">CIVITAI.COM/USER/HAOVA · ID 13093010</span>
+        </span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary Navigation">
+        <a href="#arsenal" class="hud-nav__link"><span class="nav-idx">01</span>ARSENAL</a>
+        <a href="#calibration" class="hud-nav__link"><span class="nav-idx">02</span>CALIBRATION</a>
+        <a href="#dossier" class="hud-nav__link"><span class="nav-idx">03</span>QIARA</a>
+        <a href="#archive" class="hud-nav__link"><span class="nav-idx">04</span>FIREPOWER</a>
+        <a href="#pipeline" class="hud-nav__link"><span class="nav-idx">05</span>CORE</a>
+      </nav>
+
+      <div class="hud-controls">
+        <button type="button" class="optics-toggle" id="opticsToggle" aria-label="Toggle HUD accent between Firepower Crimson and Electric Cyan" title="Switch HUD Optics Accent">
+          <span class="optics-toggle__led"></span>
+          <span class="optics-toggle__label font-mono" id="opticsLabel">OPTICS: FIREPOWER</span>
+        </button>
+
+        <a href="https://civitai.com/user/haova" target="_blank" rel="noopener noreferrer" class="btn-chamfer btn-chamfer--sm btn-chamfer--accent">
+          <span>CIVITAI PROFILE</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#arsenal" class="mobile-drawer__link"><span>01</span> LORA VISUAL ARSENAL</a>
+      <a href="#calibration" class="mobile-drawer__link"><span>02</span> WEIGHT CALIBRATION BENCH</a>
+      <a href="#dossier" class="mobile-drawer__link"><span>03</span> CLASSIFIED DOSSIER: QIARA AELIRA</a>
+      <a href="#archive" class="mobile-drawer__link"><span>04</span> LIVE FIRE ARCHIVE</a>
+      <a href="#pipeline" class="mobile-drawer__link"><span>05</span> COMFYUI CORE &amp; COMMENDATIONS</a>
+      <a href="https://civitai.com/user/haova" target="_blank" rel="noopener noreferrer" class="mobile-drawer__cta">OPEN CIVITAI.COM/USER/HAOVA ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO COMMAND DECK — OVERWHELMING FIREPOWER
+    ========================================================= -->
+    <section class="hero" id="hero">
+      <div class="hero__container">
+        <!-- Left Command Column -->
+        <div class="hero__content">
+          <div class="hero__status-bar font-mono">
+            <span class="status-pill status-pill--live">
+              <span class="pulse-dot"></span>
+              ARMORY LAB ONLINE
+            </span>
+            <span class="status-meta">OPERATOR: <strong>@HAOVA</strong></span>
+            <span class="status-meta">JOINED: <strong>2026.09.03</strong></span>
+            <span class="status-meta status-meta--accent">LEGACY TOP 10</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="hero__title-kicker font-mono">// VISUAL ORDNANCE RESEARCH FACILITY</span>
+            <span class="hero__title-line hero__title-line--solid">OVERWHELMING</span>
+            <span class="hero__title-line hero__title-line--fire" data-text="FIREPOWER.">FIREPOWER.</span>
+          </h1>
+
+          <!-- Authentic Civitai Bio Plaque -->
+          <blockquote class="manifesto-plaque">
+            <div class="manifesto-plaque__head font-mono">
+              <span>CIVITAI_BIO.TXT</span>
+              <span>RANK // 250K+ STAR CREATOR</span>
+            </div>
+            <p class="manifesto-plaque__quote">
+              “Master of Remix (o_O) ? There is no problem that cannot be solved with overwhelming firepower.”
+            </p>
+          </blockquote>
+
+          <p class="hero__lead">
+            The visual ordnance lab of <strong>@haova</strong> on Civitai — forging precision LoRA modules engineered for
+            <span class="mono-inline">Krea 2 Turbo</span> &amp; <span class="mono-inline">MOSS Image</span>: razor-sharp
+            <strong>Action Manga</strong> ink engines, a 1.27 MB <strong>SVD Rank-4</strong> refusal-reduction module, and
+            8-step remix pipelines powering <strong>30,182+ reactions</strong>.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#arsenal" class="btn-chamfer btn-chamfer--accent">
+              <span>EXPLORE LORA ARSENAL</span>
+              <span class="font-mono btn-tag">04 UNITS</span>
+            </a>
+            <a href="#calibration" class="btn-chamfer btn-chamfer--ghost">
+              <span>OPEN CALIBRATION BENCH</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Real-Time Civitai Combat Telemetry -->
+          <div class="telemetry-strip" aria-label="Live Civitai Profile Telemetry">
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label font-mono">REACTIONS</span>
+              <span class="telemetry-cell__value font-mono" data-count="30182">30,182</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label font-mono">LORA DOWNLOADS</span>
+              <span class="telemetry-cell__value font-mono" data-count="2398">2,398</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label font-mono">FOLLOWERS</span>
+              <span class="telemetry-cell__value font-mono" data-count="1265">1,265</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label font-mono">GENERATIONS</span>
+              <span class="telemetry-cell__value font-mono" data-count="7039">7,039</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label font-mono">DEPLOYED MEDIA</span>
+              <span class="telemetry-cell__value font-mono" data-count="257">257</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Specimen Deck -->
+        <div class="hero__deck">
+          <div class="specimen-viewport" id="heroSpecimen">
+            <!-- Corner Brackets -->
+            <span class="reticle reticle--tl" aria-hidden="true"></span>
+            <span class="reticle reticle--tr" aria-hidden="true"></span>
+            <span class="reticle reticle--bl" aria-hidden="true"></span>
+            <span class="reticle reticle--br" aria-hidden="true"></span>
+
+            <!-- Operator Badge Float -->
+            <div class="operator-chip">
+              <img src="https://media.haova.me/2026-designs/haova-ai/avatar.webp" alt="Official Civitai avatar of haova" class="operator-chip__avatar" width="52" height="52" />
+              <div class="operator-chip__info">
+                <span class="operator-chip__handle">@haova</span>
+                <span class="operator-chip__rank font-mono">STAR CREATOR · 36 BADGES</span>
+              </div>
+              <img src="https://media.haova.me/2026-designs/haova-ai/badges/badge_star.webp" alt="Star Creator Badge" class="operator-chip__badge" width="32" height="32" />
+            </div>
+
+            <!-- Active Image Canvas -->
+            <div class="specimen-stage">
+              <img src="https://media.haova.me/2026-designs/haova-ai/manga_3.webp" alt="KINETIC PUNCH — HAOVAMANGA" class="specimen-stage__img" id="heroStageImg" />
+              <div class="specimen-stage__scan" aria-hidden="true"></div>
+              <div class="specimen-stage__grad" aria-hidden="true"></div>
+            </div>
+
+            <!-- Live Spec HUD Overlay -->
+            <div class="specimen-hud font-mono">
+              <div class="specimen-hud__top">
+                <span class="specimen-hud__code" id="heroSpecCode">SPEC-01 // ACTION MANGA</span>
+                <a href="https://civitai.com/models/3019801" target="_blank" rel="noopener noreferrer" class="specimen-hud__ext" id="heroSpecLink">CIVITAI ↗</a>
+              </div>
+              <div class="specimen-hud__title" id="heroSpecTitle">KINETIC PUNCH — HAOVAMANGA</div>
+              <div class="specimen-hud__grid">
+                <div><span class="k">CFG</span><strong id="heroSpecCfg">1.0</strong></div>
+                <div><span class="k">STEPS</span><strong id="heroSpecSteps">08</strong></div>
+                <div><span class="k">WEIGHT</span><strong id="heroSpecWeight">1.00</strong></div>
+                <div><span class="k">TRIGGER</span><strong id="heroSpecTrigger" class="text-accent">haovamanga</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specimen Switcher Strip -->
+          <div class="specimen-selector" id="heroSelector" role="tablist" aria-label="Select featured visual specimen">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HAZARD TELEMETRY MARQUEE RIBBON
+    ========================================================= -->
+    <div class="hazard-ribbon" aria-hidden="true">
+      <div class="hazard-ribbon__track font-mono">
+        <span>KREA 2 TURBO · INT8 CONVROT</span><span class="sep">///</span>
+        <span>TRIGGER: HAOVAMANGA</span><span class="sep">///</span>
+        <span>STEPS: 08 · CFG: 1.0 · EULER SIMPLE</span><span class="sep">///</span>
+        <span>SVD RANK-4 · 98% DELTA ENERGY · 1.27 MB</span><span class="sep">///</span>
+        <span>TRIGGER: QAELIRA</span><span class="sep">///</span>
+        <span>MOSS IMAGE COMPATIBLE</span><span class="sep">///</span>
+        <span>30,182 REACTIONS · 2,398 DOWNLOADS</span><span class="sep">///</span>
+        <span>OVERWHELMING FIREPOWER</span><span class="sep">///</span>
+        <!-- Duplicate for seamless loop -->
+        <span>KREA 2 TURBO · INT8 CONVROT</span><span class="sep">///</span>
+        <span>TRIGGER: HAOVAMANGA</span><span class="sep">///</span>
+        <span>STEPS: 08 · CFG: 1.0 · EULER SIMPLE</span><span class="sep">///</span>
+        <span>SVD RANK-4 · 98% DELTA ENERGY · 1.27 MB</span><span class="sep">///</span>
+        <span>TRIGGER: QAELIRA</span><span class="sep">///</span>
+        <span>MOSS IMAGE COMPATIBLE</span><span class="sep">///</span>
+        <span>30,182 REACTIONS · 2,398 DOWNLOADS</span><span class="sep">///</span>
+        <span>OVERWHELMING FIREPOWER</span><span class="sep">///</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 01 — VISUAL ARSENAL (4 REAL CIVITAI LORAS)
+    ========================================================= -->
+    <section class="section" id="arsenal">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta font-mono">
+            <span class="section-index">SEC-01</span>
+            <span class="section-divider"></span>
+            <span>PUBLISHED SAFETENSORS // CIVITAI VERIFIED</span>
+          </div>
+          <div class="section-head__row">
+            <h2 class="section-title">VISUAL <span class="text-accent">ARSENAL</span></h2>
+            <p class="section-desc">
+              All <strong>04 production LoRA modules</strong> trained and compressed by <code>@haova</code> for the
+              <strong>Krea 2</strong> &amp; <strong>MOSS Image</strong> ecosystem. Click any Trigger Word or SHA256 digest to copy immediately.
+            </p>
+          </div>
+        </div>
+
+        <!-- Arsenal Grid populated dynamically from HAOVA_DATA.models -->
+        <div class="arsenal-grid" id="arsenalGrid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02 — BALLISTIC CALIBRATION BENCH
+    ========================================================= -->
+    <section class="section section--tinted" id="calibration">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta font-mono">
+            <span class="section-index">SEC-02</span>
+            <span class="section-divider"></span>
+            <span>INTERACTIVE WEIGHT TELEMETRY // REAL CIVITAI BENCHMARK PLATES</span>
+          </div>
+          <div class="section-head__row">
+            <h2 class="section-title">BALLISTIC <span class="text-cyan">CALIBRATION</span> BENCH</h2>
+            <p class="section-desc">
+              Drag the laser divider to compare <strong>Baseline (No LoRA)</strong> against real weight increments sliced directly
+              from <code>@haova</code>'s official Civitai benchmark plates.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chamber Selector Tabs -->
+        <div class="chamber-tabs" id="chamberTabs" role="tablist" aria-label="Select LoRA calibration chamber">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Interactive Bench Workspace -->
+        <div class="bench-layout">
+          <!-- Left: Optical Split Comparator -->
+          <div class="bench-stage-wrap">
+            <div class="bench-stage" id="benchStage" tabindex="0" aria-label="Before and after LoRA comparator; drag horizontally or press left and right arrow keys">
+              <!-- Right/Full Layer: Active Weight -->
+              <img src="https://media.haova.me/2026-designs/haova-ai/bench/manga_krea_10.webp" alt="Output with active LoRA weight" class="bench-img bench-img--after" id="benchImgAfter" />
+
+              <!-- Left/Clipped Layer: Baseline No LoRA -->
+              <div class="bench-before-clip" id="benchBeforeClip">
+                <img src="https://media.haova.me/2026-designs/haova-ai/bench/manga_krea_00.webp" alt="Baseline output without LoRA" class="bench-img bench-img--before" id="benchImgBefore" />
+              </div>
+
+              <!-- Laser Divider Handle -->
+              <div class="bench-divider" id="benchDivider" aria-hidden="true">
+                <div class="bench-divider__line"></div>
+                <div class="bench-divider__knob font-mono">
+                  <span>◄</span><span>►</span>
+                </div>
+              </div>
+
+              <!-- HUD Corner Labels -->
+              <div class="bench-badge bench-badge--left font-mono" id="benchLabelBefore">BASELINE // 0.00</div>
+              <div class="bench-badge bench-badge--right font-mono" id="benchLabelAfter">ACTIVE // WEIGHT 1.00</div>
+              <div class="bench-hint font-mono">DRAG LASER DIVIDER TO INSPECT DELTA</div>
+            </div>
+
+            <!-- Bonus MOSS Turbo vs Base Plate Strip -->
+            <div class="moss-plate-card" id="mossPlateCard">
+              <div class="moss-plate-card__info">
+                <span class="font-mono moss-plate-card__tag">EXTRA BENCHMARK PLATE // MOSS IMAGE</span>
+                <span class="moss-plate-card__title">Turbo (1.0) vs Base (0.8 / 1.0) — Action Manga Ink Fidelity Plate</span>
+              </div>
+              <button type="button" class="btn-chamfer btn-chamfer--sm btn-chamfer--ghost" id="openMossPlateBtn">
+                <span>VIEW FULL PLATE</span>
+                <svg class="ui-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2h4v4M14 2L9 7M6 14H2v-4M2 14l5-5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Instrument Control Console -->
+          <aside class="bench-console">
+            <div class="console-block">
+              <div class="console-block__head font-mono">
+                <span id="benchCode">CHAMBER-A</span>
+                <span class="text-cyan" id="benchBaseModel">krea2_turbo_int8_convrot</span>
+              </div>
+              <h3 class="console-title" id="benchTitle">ACTION MANGA // KREA 2</h3>
+              <p class="console-sub font-mono" id="benchSubtitle">krea2_haova_manga.safetensors</p>
+            </div>
+
+            <!-- Stepped Weight Calibration Slider -->
+            <div class="console-block console-block--slider">
+              <div class="slider-header font-mono">
+                <label for="weightSlider">LORA WEIGHT CALIBRATION</label>
+                <span class="slider-readout" id="weightReadout">1.00</span>
+              </div>
+              <input type="range" id="weightSlider" min="0" max="3" step="1" value="3" class="tactical-range" aria-label="Adjust LoRA weight calibration" />
+              <div class="weight-ticks font-mono" id="weightTicks"></div>
+              <p class="calibration-note" id="calibrationNote"></p>
+            </div>
+
+            <!-- Telemetry Gauges -->
+            <div class="console-block">
+              <div class="console-block__head font-mono">
+                <span>SIGNAL TELEMETRY</span>
+                <span>LIVE READOUT</span>
+              </div>
+              <div class="meter-list font-mono">
+                <div class="meter-row">
+                  <span class="meter-row__label">STYLE INTENSITY / INK</span>
+                  <div class="meter-track"><div class="meter-fill meter-fill--accent" id="meterInk" style="width:98%"></div></div>
+                  <span class="meter-val" id="meterInkVal">98%</span>
+                </div>
+                <div class="meter-row">
+                  <span class="meter-row__label">CONTRAST DELTA</span>
+                  <div class="meter-track"><div class="meter-fill meter-fill--cyan" id="meterContrast" style="width:99%"></div></div>
+                  <span class="meter-val" id="meterContrastVal">99%</span>
+                </div>
+                <div class="meter-row">
+                  <span class="meter-row__label">STRUCTURAL FIDELITY</span>
+                  <div class="meter-track"><div class="meter-fill meter-fill--white" id="meterFidelity" style="width:95%"></div></div>
+                  <span class="meter-val" id="meterFidelityVal">95%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Spec Matrix & Copyable ComfyUI Payload -->
+            <div class="console-block">
+              <div class="spec-mini-grid font-mono">
+                <div><span class="k">CFG SCALE</span><strong id="benchCfg">1.0</strong></div>
+                <div><span class="k">STEPS</span><strong id="benchSteps">8</strong></div>
+                <div><span class="k">SAMPLER</span><strong id="benchSampler">Euler / Simple</strong></div>
+                <div><span class="k">TRIGGER</span><strong id="benchTrigger" class="text-accent">haovamanga</strong></div>
+              </div>
+
+              <div class="payload-box">
+                <div class="payload-box__head font-mono">
+                  <span>ACTIVE COMFYUI PAYLOAD</span>
+                  <button type="button" class="copy-mini-btn" id="copyPayloadBtn">COPY PAYLOAD</button>
+                </div>
+                <pre class="payload-box__code font-mono" id="benchPayloadCode"></pre>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 — CLASSIFIED IDENTITY DOSSIER: QIARA AELIRA
+    ========================================================= -->
+    <section class="section" id="dossier">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta font-mono">
+            <span class="section-index">SEC-03</span>
+            <span class="section-divider"></span>
+            <span>CLASSIFIED IDENTITY LORA // MODEL 3035079</span>
+          </div>
+          <div class="section-head__row">
+            <h2 class="section-title">OPERATIVE DOSSIER: <span class="text-accent">QIARA AELIRA</span></h2>
+            <p class="section-desc">
+              Original character Identity LoRA trained by <code>@haova</code> from <strong>15 curated face images</strong> on
+              <strong>Krea-2-Raw</strong> — engineered to transform costumes and environments while locking biometric identity.
+            </p>
+          </div>
+        </div>
+
+        <div class="dossier-layout">
+          <!-- Left: Biometric Frame Viewer -->
+          <div class="dossier-viewer">
+            <div class="dossier-frame">
+              <img src="https://media.haova.me/2026-designs/haova-ai/qiara_1.webp" alt="Qiara Aelira Identity Reference" class="dossier-frame__img" id="qiaraMainImg" />
+              <div class="dossier-frame__hud font-mono">
+                <span class="dossier-frame__code" id="qiaraMissionCode">OP-00 // BIOMETRIC BASELINE</span>
+                <span class="dossier-frame__seed" id="qiaraMissionSeed">SEED: 1002783073966419</span>
+              </div>
+              <div class="dossier-crosshair" aria-hidden="true"></div>
+            </div>
+
+            <!-- 4 Real Mission Disguise Cards -->
+            <div class="dossier-thumbs" id="qiaraThumbs" role="tablist" aria-label="Select Qiara Aelira disguise protocol">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Intelligence File -->
+          <div class="dossier-intel">
+            <div class="intel-header font-mono">
+              <div>
+                <span class="intel-stamp">CLEARANCE // LEVEL-4</span>
+                <h3 class="intel-name">QIARA AELIRA</h3>
+              </div>
+              <button type="button" class="trigger-chip" data-copy="qaelira" title="Click to copy trigger word">
+                <span class="trigger-chip__k">TRIGGER</span>
+                <span class="trigger-chip__v">qaelira</span>
+                <svg class="ui-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>
+              </button>
+            </div>
+
+            <div class="intel-specs font-mono">
+              <div><span>AGE</span><strong>22</strong></div>
+              <div><span>TRAINING SET</span><strong>15 FACE FRAMES</strong></div>
+              <div><span>BASE ENGINE</span><strong>KREA-2-RAW</strong></div>
+              <div><span>WEIGHT</span><strong>1.00 · BF16</strong></div>
+            </div>
+
+            <div class="intel-traits" id="qiaraTraits">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="intel-mission-prompt">
+              <div class="payload-box__head font-mono">
+                <span>ACTIVE DISGUISE PROMPT</span>
+                <button type="button" class="copy-mini-btn" id="copyQiaraPromptBtn">COPY PROMPT</button>
+              </div>
+              <p class="intel-prompt-text font-mono" id="qiaraPromptText"></p>
+              <p class="intel-mission-note" id="qiaraMissionNote"></p>
+            </div>
+
+            <div class="intel-actions">
+              <a href="https://civitai.com/models/3035079" target="_blank" rel="noopener noreferrer" class="btn-chamfer btn-chamfer--accent">
+                <span>VIEW MODEL ON CIVITAI</span>
+                <span class="btn-arrow">↗</span>
+              </a>
+              <a href="https://civitai.com/api/download/models/3448574" target="_blank" rel="noopener noreferrer" class="btn-chamfer btn-chamfer--ghost">
+                <span>DOWNLOAD SAFETENSORS (218 MB)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04 — LIVE FIRE ARCHIVE (TOP 14 CIVITAI WORKS)
+    ========================================================= -->
+    <section class="section section--tinted" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta font-mono">
+            <span class="section-index">SEC-04</span>
+            <span class="section-divider"></span>
+            <span>COMBAT DEPLOYMENTS // FULL COMFYUI METADATA EMBEDDED</span>
+          </div>
+          <div class="section-head__row">
+            <h2 class="section-title">LIVE FIRE <span class="text-accent">ARCHIVE</span></h2>
+            <p class="section-desc">
+              16 flagship &amp; highest-reacted visual deployments by <code>@haova</code> on Civitai (up to <strong>2,611 reactions/frame</strong>).
+              Click any plate to launch the <strong>Telemetry Inspector</strong> with exact Prompts, Seeds, CFG, Steps, and full LoRA Stacks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter & Sort Tactical Bar -->
+        <div class="archive-toolbar">
+          <div class="filter-group" id="archiveFilters" role="tablist" aria-label="Filter deployments by category">
+            <button type="button" class="filter-pill is-active" data-filter="all">ALL DEPLOYMENTS <span class="font-mono">16</span></button>
+            <button type="button" class="filter-pill" data-filter="firepower">ACTION &amp; FIREPOWER</button>
+            <button type="button" class="filter-pill" data-filter="manga">MANGA &amp; INK</button>
+            <button type="button" class="filter-pill" data-filter="cozy">COZY &amp; ATMOSPHERE</button>
+            <button type="button" class="filter-pill" data-filter="yellow">TEAM YELLOW &amp; REMIX</button>
+          </div>
+
+          <div class="sort-group font-mono">
+            <span class="sort-label">SORT:</span>
+            <button type="button" class="sort-btn is-active" data-sort="reactions">MOST REACTIONS</button>
+            <button type="button" class="sort-btn" data-sort="newest">LATEST DATE</button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="archive-grid" id="archiveGrid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05 — COMFYUI CORE ARCHITECTURE & COMMENDATIONS
+    ========================================================= -->
+    <section class="section" id="pipeline">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta font-mono">
+            <span class="section-index">SEC-05</span>
+            <span class="section-divider"></span>
+            <span>REVERSE-ENGINEERED FROM HAOVA PNG METADATA // OPERATOR HONORS</span>
+          </div>
+          <div class="section-head__row">
+            <h2 class="section-title"><span class="text-cyan">COMFYUI</span> CORE &amp; COMMENDATIONS</h2>
+            <p class="section-desc">
+              Inference pipeline reconstructed directly from embedded ComfyUI node graphs inside <code>@haova</code>'s original Civitai PNGs,
+              paired with verified <strong>Creator Journey</strong> and <strong>Knights of New Order</strong> commendations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Real Panoramic 4-Season Cover Art Showcase -->
+        <div class="panorama-strip">
+          <img src="https://media.haova.me/2026-designs/haova-ai/cover.webp" alt="Official four-seasons panoramic Civitai cover banner by haova" class="panorama-strip__img" loading="lazy" />
+          <div class="panorama-strip__overlay font-mono">
+            <span>OFFICIAL CIVITAI BANNER // WALLPAPER_00020_.PNG</span>
+            <span>6400 × 1600 PANORAMIC · FOUR SEASONS</span>
+          </div>
+        </div>
+
+        <!-- ComfyUI Node Blueprint -->
+        <div class="pipeline-schematic" id="pipelineSchematic">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Operator Honors & Real Civitai Badges Vault -->
+        <div class="honors-panel">
+          <div class="honors-profile">
+            <div class="honors-profile__top">
+              <img src="https://media.haova.me/2026-designs/haova-ai/avatar.webp" alt="@haova Civitai Avatar" class="honors-avatar" width="84" height="84" />
+              <div>
+                <span class="font-mono honors-tag">LEGACY NAMEPLATE · TOP 10 LEADERBOARD</span>
+                <h3 class="honors-handle">haova</h3>
+                <p class="honors-bio font-mono">“Master of Remix (o_O) ? There is no problem that cannot be solved with overwhelming firepower.”</p>
+              </div>
+            </div>
+
+            <div class="honors-metrics font-mono">
+              <div><span>POSTS</span><strong>133</strong></div>
+              <div><span>IMAGES</span><strong>257</strong></div>
+              <div><span>VIDEOS</span><strong>6</strong></div>
+              <div><span>COLLECTIONS</span><strong>4</strong></div>
+              <div><span>THUMBS UP</span><strong>183</strong></div>
+              <div><span>COSMETICS</span><strong>36</strong></div>
+            </div>
+
+            <a href="https://civitai.com/user/haova" target="_blank" rel="noopener noreferrer" class="btn-chamfer btn-chamfer--accent honors-cta">
+              <span>FOLLOW @HAOVA ON CIVITAI</span>
+              <span class="btn-arrow">↗</span>
+            </a>
+          </div>
+
+          <div class="badges-vault">
+            <div class="badges-vault__head font-mono">
+              <span>VERIFIED CIVITAI COMMENDATIONS</span>
+              <span class="text-cyan">08 FEATURED / 36 TOTAL</span>
+            </div>
+            <div class="badges-grid" id="badgesGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER — ARMORY TRANSMISSION TERMINAL
+  ========================================================= -->
+  <footer class="armory-footer">
+    <div class="container armory-footer__inner">
+      <div class="armory-footer__brand">
+        <div class="brand-mark__title">HAOVA<span class="accent-slash">//</span>ARMORY LAB</div>
+        <p class="armory-footer__note font-mono">
+          NEO-TOKYO CYBER-KINETIC SHOWCASE · ALL IMAGES, LORA SPECS, SHA256 HASHES &amp; COMFYUI TELEMETRY SOURCED DIRECTLY FROM
+          <a href="https://civitai.com/user/haova" target="_blank" rel="noopener noreferrer">CIVITAI.COM/USER/HAOVA</a>.
+        </p>
+      </div>
+
+      <div class="armory-footer__links font-mono">
+        <a href="https://civitai.com/models/3019801" target="_blank" rel="noopener noreferrer">ACTION MANGA ↗</a>
+        <a href="https://civitai.com/models/3007731" target="_blank" rel="noopener noreferrer">REFUSAL COMPACT ↗</a>
+        <a href="https://civitai.com/models/3023801" target="_blank" rel="noopener noreferrer">COZY ANIME ↗</a>
+        <a href="https://civitai.com/models/3035079" target="_blank" rel="noopener noreferrer">QIARA AELIRA ↗</a>
+      </div>
+
+      <button type="button" class="btn-chamfer btn-chamfer--sm btn-chamfer--ghost" id="backToTopBtn">
+        <span>TOP</span>
+        <span aria-hidden="true">↑</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       TACTICAL TELEMETRY LIGHTBOX INSPECTOR MODAL
+  ========================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox__backdrop" id="lbBackdrop"></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__topbar font-mono">
+        <div class="lightbox__id">
+          <span class="pulse-dot"></span>
+          <span id="lbCode">TELEMETRY INSPECTOR // IMAGE</span>
+        </div>
+        <div class="lightbox__nav">
+          <button type="button" class="lb-icon-btn" id="lbPrevBtn" aria-label="Previous deployment" title="Previous (←)">◄</button>
+          <button type="button" class="lb-icon-btn" id="lbNextBtn" aria-label="Next deployment" title="Next (→)">►</button>
+          <button type="button" class="lb-icon-btn lb-icon-btn--close" id="lbCloseBtn" aria-label="Close telemetry inspector" title="Close (ESC)">✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox__body">
+        <div class="lightbox__media">
+          <img src="" alt="" id="lbImg" class="lightbox__img" />
+        </div>
+
+        <div class="lightbox__telemetry">
+          <div class="lb-head">
+            <span class="font-mono lb-sub" id="lbSubtitle">SUBTITLE</span>
+            <h3 class="lb-title" id="lbTitle">ARTWORK TITLE</h3>
+            <div class="lb-reactions font-mono" id="lbReactions"></div>
+          </div>
+
+          <div class="lb-specs-grid font-mono" id="lbSpecsGrid"></div>
+
+          <div class="lb-section" id="lbLorasWrap">
+            <div class="lb-section__head font-mono">ACTIVE LORA STACK</div>
+            <div class="lb-loras" id="lbLoras"></div>
+          </div>
+
+          <div class="lb-section">
+            <div class="lb-section__head font-mono">
+              <span>POSITIVE PROMPT</span>
+              <button type="button" class="copy-mini-btn" id="lbCopyPromptBtn">COPY PROMPT</button>
+            </div>
+            <pre class="lb-prompt font-mono" id="lbPrompt"></pre>
+          </div>
+
+          <div class="lb-footer">
+            <button type="button" class="btn-chamfer btn-chamfer--sm btn-chamfer--ghost" id="lbCopySeedBtn">
+              <span>COPY SEED</span>
+            </button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-chamfer btn-chamfer--sm btn-chamfer--accent" id="lbCivitaiLink">
+              <span>OPEN ON CIVITAI</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
