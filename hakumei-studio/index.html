@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>薄明スタジオ | HAKUMEI STUDIO — アニメーション制作会社</title>
+  <meta name="description" content="一秒の二十四回、世界は息をする。東京・荻窪を拠点とするアニメーション制作会社「株式会社 薄明スタジオ（HAKUMEI STUDIO）」の公式サイト。劇場版・TVアニメ作品紹介、作画工程、採用情報。">
+  <meta name="theme-color" content="#08090d">
+
+  <!-- Japanese & Monospace Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2308090d'/%3E%3Cpath d='M12 40h40' stroke='%23f4efe6' stroke-width='2.5'/%3E%3Cpath d='M20 40a12 12 0 0 1 24 0' fill='%23e63946'/%3E%3Ccircle cx='32' cy='18' r='2.5' fill='%23f4efe6'/%3E%3Crect x='17' y='16' width='8' height='4' rx='2' fill='%23f4efe6' opacity='.65'/%3E%3Crect x='39' y='16' width='8' height='4' rx='2' fill='%23f4efe6' opacity='.65'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Opening Cel-Shutter Preloader -->
+  <div class="intro-shutter" id="introShutter" aria-hidden="true">
+    <div class="intro-shutter__inner">
+      <div class="intro-shutter__pegbar">
+        <span></span><span class="peg-round"></span><span></span>
+      </div>
+      <div class="intro-shutter__brand">
+        <span class="intro-shutter__jp">薄明スタジオ</span>
+        <span class="intro-shutter__en">HAKUMEI STUDIO</span>
+      </div>
+      <div class="intro-shutter__meter">
+        <span class="mono">CUT 001</span>
+        <div class="intro-shutter__bar"><i id="introBar"></i></div>
+        <span class="mono" id="introFrame">01 / 24 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#hero" class="brand-logo" aria-label="薄明スタジオ ホームへ">
+        <svg class="brand-logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="6" y="7" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.55"/>
+          <circle cx="20" cy="8.5" r="2" fill="currentColor"/>
+          <rect x="26" y="7" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.55"/>
+          <path d="M10 28a10 10 0 0 1 20 0" fill="#E63946"/>
+          <line x1="4" y1="28" x2="36" y2="28" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="33" x2="28" y2="33" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+        </svg>
+        <span class="brand-logo__text">
+          <span class="brand-logo__jp">薄明スタジオ</span>
+          <span class="brand-logo__en">HAKUMEI STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#works" class="site-nav__link"><span class="nav-en">WORKS</span><span class="nav-jp">作品</span></a>
+        <a href="#craft" class="site-nav__link"><span class="nav-en">CRAFT</span><span class="nav-jp">作画と哲学</span></a>
+        <a href="#about" class="site-nav__link"><span class="nav-en">STUDIO</span><span class="nav-jp">スタジオ概要</span></a>
+        <a href="#news" class="site-nav__link"><span class="nav-en">NEWS</span><span class="nav-jp">お知らせ</span></a>
+        <a href="#recruit" class="site-nav__link"><span class="nav-en">RECRUIT</span><span class="nav-jp">採用情報</span></a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="btn-outline-sm" data-open-contact="business">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>お問い合わせ</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__meta mono">10TH ANNIVERSARY / 2016–2026</div>
+      <nav class="mobile-drawer__nav" aria-label="モバイルナビゲーション">
+        <a href="#works" class="mobile-drawer__link"><span>01</span><strong>作品一覧</strong><small>WORKS</small></a>
+        <a href="#craft" class="mobile-drawer__link"><span>02</span><strong>作画と哲学</strong><small>CRAFT</small></a>
+        <a href="#about" class="mobile-drawer__link"><span>03</span><strong>スタジオ概要</strong><small>STUDIO</small></a>
+        <a href="#news" class="mobile-drawer__link"><span>04</span><strong>お知らせ</strong><small>NEWS</small></a>
+        <a href="#recruit" class="mobile-drawer__link"><span>05</span><strong>採用情報</strong><small>RECRUIT</small></a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <button type="button" class="btn-primary" data-open-contact="business">お問い合わせ・制作相談</button>
+        <p class="mobile-drawer__addr">東京都杉並区上荻 1-14-8 薄明ビル</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1: CINEMA-SCOPE HERO SHOWREEL
+    ===================================================================== -->
+    <section class="hero" id="hero" aria-label="注目作品ショーリール">
+      <!-- Background Slides -->
+      <div class="hero__stage" id="heroStage">
+        <article class="hero__slide is-active" data-slide="0" data-work-id="orgel">
+          <img src="https://media.haova.me/2026-designs/hakumei-studio/hero-orgel.webp" alt="蒼穹のオルゴール キービジュアル" class="hero__img" loading="eager">
+        </article>
+        <article class="hero__slide" data-slide="1" data-work-id="kagero">
+          <img src="https://media.haova.me/2026-designs/hakumei-studio/hero-kagero.webp" alt="陽炎プロトコル キービジュアル" class="hero__img" loading="eager">
+        </article>
+        <article class="hero__slide" data-slide="2" data-work-id="stardust">
+          <img src="https://media.haova.me/2026-designs/hakumei-studio/hero-stardust.webp" alt="星屑のターミナル キービジュアル" class="hero__img" loading="lazy">
+        </article>
+        <article class="hero__slide" data-slide="3" data-work-id="elevator">
+          <img src="https://media.haova.me/2026-designs/hakumei-studio/work-elevator.webp" alt="真夏の軌道エレベーター キービジュアル" class="hero__img" loading="lazy">
+        </article>
+        <div class="hero__scrim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Viewfinder Framing HUD -->
+      <div class="hero__hud" aria-hidden="true">
+        <span class="crop-mark crop-tl"></span>
+        <span class="crop-mark crop-tr"></span>
+        <span class="crop-mark crop-bl"></span>
+        <span class="crop-mark crop-br"></span>
+
+        <div class="hero__telemetry hero__telemetry--left mono">
+          <span class="rec-dot"></span>
+          <span>REEL 2026</span>
+          <span class="sep">/</span>
+          <span id="heroTimecode">TC 00:00:00:00</span>
+        </div>
+
+        <div class="hero__telemetry hero__telemetry--right mono">
+          <span>24.000 FPS</span>
+          <span class="sep">/</span>
+          <span>16:9 SCOPE</span>
+          <span class="sep">/</span>
+          <span>TOKYO OGIKUBO</span>
+        </div>
+      </div>
+
+      <!-- Vertical Japanese Poetry Side Rail -->
+      <aside class="hero__vertical-poem" aria-hidden="true">
+        <p>一秒の二十四回、世界は息をする。</p>
+      </aside>
+
+      <!-- Hero Content Overlay -->
+      <div class="hero__content container">
+        <div class="hero__eyebrow">
+          <span class="badge-vermilion" id="heroCategory">劇場版長編アニメーション</span>
+          <span class="hero__release mono" id="heroRelease">ACADEMY EXCELLENCE AWARD</span>
+        </div>
+
+        <div class="hero__headline-row">
+          <div class="hero__titles">
+            <p class="hero__en-sub mono" id="heroEnTitle">ORGEL OF THE AZURE SKY</p>
+            <h1 class="hero__title" id="heroJpTitle">蒼穹のオルゴール</h1>
+            <p class="hero__tagline" id="heroTagline">雲鯨が歌うとき、止まった時計塔が動き出す。</p>
+          </div>
+          <div class="hero__vertical-title" id="heroVerticalTitle" aria-hidden="true">蒼穹のオルゴール</div>
+        </div>
+
+        <div class="hero__meta-bar">
+          <p class="hero__credit" id="heroCredit">
+            <span>監督：白石 琴音</span>
+            <span class="sep">／</span>
+            <span>美術監督：森本 圭</span>
+            <span class="sep">／</span>
+            <span>制作：薄明スタジオ</span>
+          </p>
+
+          <div class="hero__cta-group">
+            <button type="button" class="btn-primary" id="heroDetailBtn" data-cursor="VIEW">
+              <span>作品詳細を見る</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="btn-glass" id="heroTrailerBtn" data-cursor="PLAY">
+              <span class="play-triangle" aria-hidden="true"></span>
+              <span>特報PVプレビュー</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Filmstrip Slide Selector -->
+        <div class="hero__switcher" role="tablist" aria-label="注目作品切り替え">
+          <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-go-slide="0">
+            <span class="hero-tab__num mono">01</span>
+            <span class="hero-tab__name">蒼穹のオルゴール</span>
+            <span class="hero-tab__progress"><i></i></span>
+          </button>
+          <button type="button" class="hero-tab" role="tab" aria-selected="false" data-go-slide="1">
+            <span class="hero-tab__num mono">02</span>
+            <span class="hero-tab__name">陽炎プロトコル</span>
+            <span class="hero-tab__progress"><i></i></span>
+          </button>
+          <button type="button" class="hero-tab" role="tab" aria-selected="false" data-go-slide="2">
+            <span class="hero-tab__num mono">03</span>
+            <span class="hero-tab__name">星屑のターミナル</span>
+            <span class="hero-tab__progress"><i></i></span>
+          </button>
+          <button type="button" class="hero-tab" role="tab" aria-selected="false" data-go-slide="3">
+            <span class="hero-tab__num mono">04</span>
+            <span class="hero-tab__name">真夏の軌道エレベーター</span>
+            <span class="hero-tab__progress"><i></i></span>
+          </button>
+        </div>
+      </div>
+
+      <a href="#works" class="hero__scroll-hint" aria-label="作品一覧へスクロール">
+        <span class="mono">SCROLL</span>
+        <span class="scroll-line"><i></i></span>
+      </a>
+    </section>
+
+    <!-- Studio Marquee Ribbon -->
+    <div class="studio-ticker" aria-hidden="true">
+      <div class="studio-ticker__track">
+        <span>HAKUMEI STUDIO</span><i>◆</i>
+        <span>株式会社 薄明スタジオ</span><i>◆</i>
+        <span>10TH ANNIVERSARY 2016–2026</span><i>◆</i>
+        <span>手描き原画 × 現代撮影表現</span><i>◆</i>
+        <span>FROM KEYFRAME TO COSMOS</span><i>◆</i>
+        <span>東京・荻窪</span><i>◆</i>
+        <span>HAKUMEI STUDIO</span><i>◆</i>
+        <span>株式会社 薄明スタジオ</span><i>◆</i>
+        <span>10TH ANNIVERSARY 2016–2026</span><i>◆</i>
+        <span>手描き原画 × 現代撮影表現</span><i>◆</i>
+        <span>FROM KEYFRAME TO COSMOS</span><i>◆</i>
+        <span>東京・荻窪</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 2: WORKS ARCHIVE
+    ===================================================================== -->
+    <section class="section works-section" id="works">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__left">
+            <p class="section-kicker mono">01 / FILMOGRAPHY ARCHIVE</p>
+            <h2 class="section-title">
+              <span>作品一覧</span>
+              <small class="section-title__en">WORKS</small>
+            </h2>
+          </div>
+          <div class="section-header__right">
+            <p class="section-lead">
+              劇場版長編からTVシリーズ、実験的短編まで。<br>
+              一枚の絵に宿る感情の温度を、妥協なき作画と光で紡ぎます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="works-filter reveal" role="group" aria-label="作品カテゴリー絞り込み">
+          <button type="button" class="filter-pill is-active" data-filter="all">
+            <span>すべて</span><sup class="mono">06</sup>
+          </button>
+          <button type="button" class="filter-pill" data-filter="film">
+            <span>劇場版</span><sup class="mono">03</sup>
+          </button>
+          <button type="button" class="filter-pill" data-filter="tv">
+            <span>TVシリーズ</span><sup class="mono">02</sup>
+          </button>
+          <button type="button" class="filter-pill" data-filter="short">
+            <span>短編・MV</span><sup class="mono">01</sup>
+          </button>
+        </div>
+
+        <!-- Editorial Asymmetric Works Grid -->
+        <div class="works-grid" id="worksGrid">
+          <!-- Card 1: Featured Wide -->
+          <article class="work-card work-card--wide reveal" data-category="film" data-work-id="stardust" data-cursor="VIEW" tabindex="0" role="button" aria-label="星屑のターミナルの詳細を開く">
+            <div class="work-card__media">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/hero-stardust.webp" alt="星屑のターミナル" loading="lazy">
+              <div class="work-card__overlay">
+                <span class="work-card__cut mono">CUT_001 / 2026</span>
+                <span class="work-card__badge">新作劇場版</span>
+              </div>
+              <div class="work-card__peg" aria-hidden="true"><span></span><i></i><span></span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta mono">
+                <span>THEATRICAL FILM</span>
+                <span>2026年秋 公開</span>
+              </div>
+              <h3 class="work-card__title">星屑のターミナル</h3>
+              <p class="work-card__sub">STARDUST TERMINAL — 雲海の彼方へ旅立つ少女のひと夏の記録。</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Tall Portrait -->
+          <article class="work-card work-card--tall reveal" data-category="tv" data-work-id="tsukikage" data-cursor="VIEW" tabindex="0" role="button" aria-label="月影ノ怪異譚の詳細を開く">
+            <div class="work-card__media">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/work-tsukikage.webp" alt="月影ノ怪異譚" loading="lazy">
+              <div class="work-card__overlay">
+                <span class="work-card__cut mono">CUT_042 / 2025</span>
+                <span class="work-card__badge work-card__badge--ghost">全12話 配信中</span>
+              </div>
+              <div class="work-card__peg" aria-hidden="true"><span></span><i></i><span></span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta mono">
+                <span>TV SERIES</span>
+                <span>2025年放送</span>
+              </div>
+              <h3 class="work-card__title">月影ノ怪異譚</h3>
+              <p class="work-card__sub">TALES OF THE MOONSHADOW — 朱き鳥居の奥に灯る千年の約束。</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Standard -->
+          <article class="work-card reveal" data-category="tv" data-work-id="kagero" data-cursor="VIEW" tabindex="0" role="button" aria-label="陽炎プロトコルの詳細を開く">
+            <div class="work-card__media">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/hero-kagero.webp" alt="陽炎プロトコル" loading="lazy">
+              <div class="work-card__overlay">
+                <span class="work-card__cut mono">CUT_089 / 2025</span>
+                <span class="work-card__badge">全24話</span>
+              </div>
+              <div class="work-card__peg" aria-hidden="true"><span></span><i></i><span></span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta mono">
+                <span>TV SERIES</span>
+                <span>2025年放送</span>
+              </div>
+              <h3 class="work-card__title">陽炎プロトコル</h3>
+              <p class="work-card__sub">KAGERO PROTOCOL — 雨のネオ東京を駆ける電脳剣戟。</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Featured Craft Tie-In -->
+          <article class="work-card reveal" data-category="film" data-work-id="sonata" data-cursor="VIEW" tabindex="0" role="button" aria-label="残響のソナタの詳細を開く">
+            <div class="work-card__media">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/craft-final.webp" alt="残響のソナタ" loading="lazy">
+              <div class="work-card__overlay">
+                <span class="work-card__cut mono">CUT_128 / 2026</span>
+                <span class="work-card__badge work-card__badge--accent">原画比較あり</span>
+              </div>
+              <div class="work-card__peg" aria-hidden="true"><span></span><i></i><span></span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta mono">
+                <span>THEATRICAL MEDIUM</span>
+                <span>2026年春 公開</span>
+              </div>
+              <h3 class="work-card__title">残響のソナタ</h3>
+              <p class="work-card__sub">SONATA OF REVERBERATION — 茜色の屋上で響く最後の協奏。</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Standard -->
+          <article class="work-card reveal" data-category="film" data-work-id="orgel" data-cursor="VIEW" tabindex="0" role="button" aria-label="蒼穹のオルゴールの詳細を開く">
+            <div class="work-card__media">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/hero-orgel.webp" alt="蒼穹のオルゴール" loading="lazy">
+              <div class="work-card__overlay">
+                <span class="work-card__cut mono">CUT_017 / 2024</span>
+                <span class="work-card__badge work-card__badge--ghost">受賞作品</span>
+              </div>
+              <div class="work-card__peg" aria-hidden="true"><span></span><i></i><span></span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta mono">
+                <span>THEATRICAL FILM</span>
+                <span>2024年公開</span>
+              </div>
+              <h3 class="work-card__title">蒼穹のオルゴール</h3>
+              <p class="work-card__sub">ORGEL OF THE AZURE SKY — 浮遊する時計塔と雲鯨の叙事詩。</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Wide Short -->
+          <article class="work-card work-card--wide reveal" data-category="short" data-work-id="elevator" data-cursor="VIEW" tabindex="0" role="button" aria-label="真夏の軌道エレベーターの詳細を開く">
+            <div class="work-card__media">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/work-elevator.webp" alt="真夏の軌道エレベーター" loading="lazy">
+              <div class="work-card__overlay">
+                <span class="work-card__cut mono">CUT_010 / 2026</span>
+                <span class="work-card__badge">10周年記念短編</span>
+              </div>
+              <div class="work-card__peg" aria-hidden="true"><span></span><i></i><span></span></div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta mono">
+                <span>SHORT FILM / MV</span>
+                <span>2026年夏 公開</span>
+              </div>
+              <h3 class="work-card__title">真夏の軌道エレベーター</h3>
+              <p class="work-card__sub">MIDSUMMER ORBITAL ELEVATOR — 花火と天の川を結ぶ、僕たちの夏。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: CRAFT & ANIMATION PROCESS (WARM GENGA-PAPER EDITORIAL SECTION)
+    ===================================================================== -->
+    <section class="section craft-section" id="craft">
+      <!-- Authentic Anime Paper Peg-bar Strip (タップ穴) -->
+      <div class="genga-pegstrip" aria-hidden="true">
+        <div class="genga-pegstrip__holes">
+          <span class="peg-slot"></span>
+          <span class="peg-circle"></span>
+          <span class="peg-slot"></span>
+        </div>
+        <div class="genga-pegstrip__stamp mono">HAKUMEI STUDIO // KEY ANIMATION SHEET — A4 STANDARD</div>
+      </div>
+
+      <div class="container">
+        <div class="section-header section-header--paper reveal">
+          <div class="section-header__left">
+            <p class="section-kicker mono">02 / CRAFT &amp; ANIMATION PROCESS</p>
+            <h2 class="section-title">
+              <span>作画と哲学</span>
+              <small class="section-title__en">CRAFT</small>
+            </h2>
+          </div>
+          <div class="section-header__right">
+            <p class="section-lead">
+              鉛筆が紙を走る微かな音、青と朱の色指定線、そして撮影の最終光。<br>
+              薄明スタジオのものづくりを、実際の原画とコマ打ち体験でご覧ください。
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature A: Interactive Genga vs Final Frame Comparison Slider -->
+        <div class="genga-compare-wrap reveal">
+          <div class="genga-compare__header">
+            <div class="genga-compare__info">
+              <span class="red-pencil-tag">原画 ↔ 撮影完成 比較</span>
+              <h3>『残響のソナタ』CUT 128 — 屋上の協奏</h3>
+            </div>
+            <div class="genga-compare__presets" role="group" aria-label="比較位置プリセット">
+              <button type="button" class="paper-btn" data-compare-pos="100">原画 100%</button>
+              <button type="button" class="paper-btn is-active" data-compare-pos="50">50 / 50</button>
+              <button type="button" class="paper-btn" data-compare-pos="0">撮影完成 100%</button>
+            </div>
+          </div>
+
+          <div class="genga-compare" id="gengaCompare" data-cursor="DRAG">
+            <!-- Base Layer: Final Composited Anime Frame -->
+            <img src="https://media.haova.me/2026-designs/hakumei-studio/craft-final.webp" alt="残響のソナタ 撮影完成フレーム" class="genga-compare__img genga-compare__img--final" draggable="false">
+
+            <!-- Clipped Top Layer: Raw Pencil Genga -->
+            <div class="genga-compare__clip" id="gengaClip">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/craft-genga.webp" alt="残響のソナタ 鉛筆原画シート（影指定・ハイライト指定線付き）" class="genga-compare__img genga-compare__img--genga" draggable="false">
+            </div>
+
+            <!-- Corner Labels -->
+            <span class="compare-label compare-label--left">
+              <strong>原画 / GENGA</strong>
+              <small>鉛筆線・影指定（青）・光指定（朱）</small>
+            </span>
+            <span class="compare-label compare-label--right">
+              <strong>撮影完成 / FINAL</strong>
+              <small>色彩・背景美術・逆光ブルーム処理</small>
+            </span>
+
+            <!-- Draggable Divider Handle -->
+            <div class="genga-compare__divider" id="gengaDivider">
+              <button type="button" class="genga-compare__handle" id="gengaHandle" role="slider" aria-label="原画と撮影完成の比較スライダー" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7 5L2 10l5 5M13 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="genga-compare__specs mono">
+            <div><span>TITLE</span><strong>残響のソナタ (2026)</strong></div>
+            <div><span>CUT NO.</span><strong>C-128 / 4秒12コマ</strong></div>
+            <div><span>KEYFRAMES</span><strong>原画 18枚 / 動画 64枚</strong></div>
+            <div><span>ANIMATOR</span><strong>総作画監督：藤崎 凛</strong></div>
+          </div>
+        </div>
+
+        <!-- Feature B: Two-Column Pipeline + Interactive 24fps Timing Lab -->
+        <div class="craft-lower-grid">
+          <!-- Interactive 4-Step Production Pipeline -->
+          <div class="pipeline-card reveal">
+            <div class="pipeline-card__head">
+              <span class="mono">PRODUCTION PIPELINE</span>
+              <h3>一本の線から、映画が生まれるまで</h3>
+            </div>
+
+            <div class="pipeline-tabs" role="tablist" aria-label="制作工程ステップ">
+              <button type="button" class="pipeline-tab is-active" role="tab" aria-selected="true" data-stage="0">
+                <span class="mono">01</span>
+                <strong>絵コンテ・演出</strong>
+              </button>
+              <button type="button" class="pipeline-tab" role="tab" aria-selected="false" data-stage="1">
+                <span class="mono">02</span>
+                <strong>原画・動画</strong>
+              </button>
+              <button type="button" class="pipeline-tab" role="tab" aria-selected="false" data-stage="2">
+                <span class="mono">03</span>
+                <strong>美術・色彩設計</strong>
+              </button>
+              <button type="button" class="pipeline-tab" role="tab" aria-selected="false" data-stage="3">
+                <span class="mono">04</span>
+                <strong>撮影・3DCG</strong>
+              </button>
+            </div>
+
+            <div class="pipeline-detail" id="pipelineDetail" aria-live="polite">
+              <div class="pipeline-detail__top">
+                <span class="pipeline-detail__tag mono" id="stageTag">STAGE 01 // STORYBOARD</span>
+                <span class="pipeline-detail__metric mono" id="stageMetric">約 300–450 CUTS / 話</span>
+              </div>
+              <h4 id="stageTitle">物語の呼吸とカメラを設計する「絵コンテ」</h4>
+              <p id="stageDesc">
+                脚本から映像の設計図を描き起こす最初の工程。カット割り、カメラワーク、台詞の間、音の入り方までを秒単位で設計し、作品全体の温度とリズムを定めます。
+              </p>
+              <ul class="pipeline-detail__points" id="stagePoints">
+                <li>レイアウト段階からレンズ焦点距離・被写界深度を厳密に指定</li>
+                <li>演出陣と美術監督が初期段階からカラースクリプトを共同構築</li>
+                <li>感情の「間」を生かすため、無音カットの尺をフレーム単位で検証</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive 24fps / 12fps / 8fps Animation Timing Lab -->
+          <div class="timing-lab reveal">
+            <div class="timing-lab__head">
+              <div>
+                <span class="mono">INTERACTIVE TIMING LAB</span>
+                <h3>「コマ打ち」の違いを体感する</h3>
+              </div>
+              <span class="timing-lab__fps mono" id="labFpsReadout">24 FPS</span>
+            </div>
+
+            <div class="timing-lab__stage">
+              <canvas id="timingCanvas" width="520" height="250" aria-label="コマ打ちアニメーション実演キャンバス"></canvas>
+              <!-- Live Japanese Exposure Sheet (Timesheet) Strip -->
+              <div class="timesheet-strip" aria-hidden="true">
+                <div class="timesheet-strip__head mono">SHEET</div>
+                <div class="timesheet-strip__cells" id="timesheetCells"></div>
+              </div>
+            </div>
+
+            <div class="timing-lab__controls" role="group" aria-label="コマ打ち速度の切り替え">
+              <button type="button" class="timing-btn is-active" data-koma="1">
+                <strong>1コマ打ち</strong>
+                <span class="mono">24fps / フル</span>
+              </button>
+              <button type="button" class="timing-btn" data-koma="2">
+                <strong>2コマ打ち</strong>
+                <span class="mono">12fps / 標準</span>
+              </button>
+              <button type="button" class="timing-btn" data-koma="3">
+                <strong>3コマ打ち</strong>
+                <span class="mono">8fps / 余韻</span>
+              </button>
+            </div>
+            <p class="timing-lab__caption" id="labCaption">
+              <strong>1コマ打ち（毎秒24枚）：</strong>すべてのフレームに新たな絵を割り当てるフルアニメーション。繊細な髪の揺れやクライマックスの芝居に圧倒的な滑らかさを与えます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: STUDIO PHILOSOPHY & PROFILE
+    ===================================================================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__left">
+            <p class="section-kicker mono">03 / ABOUT HAKUMEI STUDIO</p>
+            <h2 class="section-title">
+              <span>スタジオ概要</span>
+              <small class="section-title__en">STUDIO</small>
+            </h2>
+          </div>
+          <div class="section-header__right">
+            <span class="anniv-pill mono">10TH ANNIVERSARY // EST. 2016 OGIKUBO</span>
+          </div>
+        </div>
+
+        <!-- Manifesto & Studio Illustration -->
+        <div class="about-hero-grid">
+          <div class="about-manifesto reveal">
+            <div class="manifesto-vertical">
+              <p>夜が明けきる前の、わずかな薄明。</p>
+              <p>影と光が溶け合うその一瞬に、</p>
+              <p>人の心はいちばん強く揺れる。</p>
+              <p>私たちは一本の鉛筆線から、</p>
+              <p>まだ誰も見たことのない朝を描く。</p>
+            </div>
+            <div class="manifesto-note">
+              <h3>「手描きの体温」と「光の映画術」を次世代へ。</h3>
+              <p>
+                2016年、東京・荻窪の小さな一室から始まった薄明スタジオは、アニメーター一人ひとりの筆致と表現の自由を何よりも大切にしてきました。手描き作画が持つ生きた線の揺らぎに、緻密な美術背景と独自の撮影コンポジット技術を掛け合わせ、10年先も記憶に灯り続けるアニメーションを創り続けています。
+              </p>
+            </div>
+          </div>
+
+          <figure class="about-visual reveal">
+            <div class="about-visual__frame">
+              <img src="https://media.haova.me/2026-designs/hakumei-studio/studio-desk.webp" alt="東京・荻窪の薄明スタジオ 作画デスクの風景" loading="lazy">
+              <span class="about-visual__stamp mono">OGIKUBO STUDIO // FLOOR 4F LIGHT TABLE</span>
+            </div>
+            <figcaption>夕陽が差し込む荻窪スタジオ第2作画室。今日も机の上から物語が動き出す。</figcaption>
+          </figure>
+        </div>
+
+        <!-- Animated Key Studio Metrics -->
+        <div class="studio-stats reveal">
+          <div class="stat-item">
+            <div class="stat-item__num"><span class="counter" data-target="10">0</span><small>周年</small></div>
+            <div class="stat-item__label">2016年創立・荻窪拠点</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__num"><span class="counter" data-target="28">0</span><small>作品</small></div>
+            <div class="stat-item__label">劇場版・TV・短編 累計制作</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__num"><span class="counter" data-target="142">0</span><small>名</small></div>
+            <div class="stat-item__label">在籍クリエイター・スタッフ</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__num"><span class="counter" data-target="48">0</span><small>万枚+</small></div>
+            <div class="stat-item__label">これまで描いた手描き原画</div>
+          </div>
+        </div>
+
+        <!-- Company Profile Table -->
+        <div class="company-profile reveal">
+          <div class="company-profile__head">
+            <span class="mono">CORPORATE PROFILE</span>
+            <h3>会社概要</h3>
+          </div>
+          <dl class="profile-list">
+            <div class="profile-row">
+              <dt>商号</dt>
+              <dd>株式会社 薄明スタジオ（HAKUMEI STUDIO Inc.）</dd>
+            </div>
+            <div class="profile-row">
+              <dt>設立</dt>
+              <dd>2016年4月1日</dd>
+            </div>
+            <div class="profile-row">
+              <dt>代表取締役</dt>
+              <dd>水瀬 誠一（プロデューサー・演出家）</dd>
+            </div>
+            <div class="profile-row">
+              <dt>所在地</dt>
+              <dd>〒167-0043 東京都杉並区上荻 1-14-8 薄明ビル 3F–5F（JR中央線 荻窪駅 北口より徒歩5分）</dd>
+            </div>
+            <div class="profile-row">
+              <dt>事業内容</dt>
+              <dd>劇場版・TVアニメーションの企画および制作／オリジナルIPの開発・プロデュース／美術背景・色彩設計・撮影・3DCG映像制作／展示会・画集の企画監修</dd>
+            </div>
+            <div class="profile-row">
+              <dt>主な受賞歴</dt>
+              <dd>第48回日本アカデミー賞 優秀アニメーション作品賞／東京アニメアワードフェスティバル 作品賞／文化庁メディア芸術祭 優秀賞</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: NEWS & PRESS RELEASES
+    ===================================================================== -->
+    <section class="section news-section" id="news">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__left">
+            <p class="section-kicker mono">04 / LATEST UPDATES</p>
+            <h2 class="section-title">
+              <span>お知らせ</span>
+              <small class="section-title__en">NEWS</small>
+            </h2>
+          </div>
+          <div class="section-header__right">
+            <p class="section-lead">最新作の公開情報、原画展イベント、メディア掲載のお知らせをお届けします。</p>
+          </div>
+        </div>
+
+        <ul class="news-list" id="newsList">
+          <li class="news-item reveal">
+            <button type="button" class="news-item__btn" data-news-id="0" data-cursor="READ">
+              <time class="news-item__date mono" datetime="2026-12-10">2026.12.10</time>
+              <span class="news-item__tag news-item__tag--event">イベント</span>
+              <span class="news-item__title">劇場版『星屑のターミナル』公開記念 原画展「薄明の記憶 2016–2026」渋谷にて開催決定</span>
+              <span class="news-item__arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li class="news-item reveal">
+            <button type="button" class="news-item__btn" data-news-id="1" data-cursor="READ">
+              <time class="news-item__date mono" datetime="2026-11-24">2026.11.24</time>
+              <span class="news-item__tag news-item__tag--work">作品情報</span>
+              <span class="news-item__title">創立10周年記念オリジナル短編『真夏の軌道エレベーター』公式YouTube再生回数500万回を突破</span>
+              <span class="news-item__arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li class="news-item reveal">
+            <button type="button" class="news-item__btn" data-news-id="2" data-cursor="READ">
+              <time class="news-item__date mono" datetime="2026-11-02">2026.11.02</time>
+              <span class="news-item__tag news-item__tag--award">受賞・出品</span>
+              <span class="news-item__title">劇場中編『残響のソナタ』アヌシー国際アニメーション映画祭 オフィシャルセレクション選出のお知らせ</span>
+              <span class="news-item__arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li class="news-item reveal">
+            <button type="button" class="news-item__btn" data-news-id="3" data-cursor="READ">
+              <time class="news-item__date mono" datetime="2026-10-15">2026.10.15</time>
+              <span class="news-item__tag news-item__tag--recruit">採用情報</span>
+              <span class="news-item__title">2027年度 新卒・中途クリエイター採用（作画・美術・撮影・制作進行）エントリー受付開始</span>
+              <span class="news-item__arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li class="news-item reveal">
+            <button type="button" class="news-item__btn" data-news-id="4" data-cursor="READ">
+              <time class="news-item__date mono" datetime="2026-09-28">2026.09.28</time>
+              <span class="news-item__tag news-item__tag--work">グッズ・出版</span>
+              <span class="news-item__title">「薄明スタジオ 作画資料・タイムシート集成 Vol.4」公式オンラインストアにて予約受付開始</span>
+              <span class="news-item__arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: RECRUIT / CAREERS
+    ===================================================================== -->
+    <section class="section recruit-section" id="recruit">
+      <div class="container">
+        <div class="recruit-banner reveal">
+          <div class="recruit-banner__bg" aria-hidden="true">
+            <img src="https://media.haova.me/2026-designs/hakumei-studio/hero-stardust.webp" alt="" loading="lazy">
+          </div>
+          <div class="recruit-banner__content">
+            <p class="section-kicker mono">05 / CAREERS — 2027 RECRUITMENT</p>
+            <h2 class="recruit-banner__title">線の先に、まだ見ぬ世界を。</h2>
+            <p class="recruit-banner__desc">
+              薄明スタジオでは、全職種において「正社員・固定給制」と「健やかな制作環境」を整え、<br>
+              作品と真摯に向き合えるクリエイターを募集しています。新卒・中途・ポートフォリオ相談も歓迎します。
+            </p>
+
+            <div class="recruit-roles">
+              <button type="button" class="role-card" data-open-contact="recruit" data-role="アニメーター（原画・動画）">
+                <span class="role-card__en mono">ANIMATOR</span>
+                <strong>アニメーター（原画・動画）</strong>
+                <span class="role-card__type">正社員・契約社員 ／ 荻窪</span>
+              </button>
+              <button type="button" class="role-card" data-open-contact="recruit" data-role="美術・背景アーティスト">
+                <span class="role-card__en mono">BACKGROUND ART</span>
+                <strong>美術・背景アーティスト</strong>
+                <span class="role-card__type">正社員 ／ 荻窪・一部リモート</span>
+              </button>
+              <button type="button" class="role-card" data-open-contact="recruit" data-role="撮影・コンポジター / 3DCG">
+                <span class="role-card__en mono">COMPOSITING &amp; 3DCG</span>
+                <strong>撮影・コンポジター / 3DCG</strong>
+                <span class="role-card__type">正社員 ／ After Effects・Blender</span>
+              </button>
+              <button type="button" class="role-card" data-open-contact="recruit" data-role="制作進行・プロデューサー候補">
+                <span class="role-card__en mono">PRODUCTION</span>
+                <strong>制作進行・プロデューサー候補</strong>
+                <span class="role-card__type">正社員 ／ 未経験歓迎</span>
+              </button>
+            </div>
+
+            <div class="recruit-banner__actions">
+              <button type="button" class="btn-primary" data-open-contact="recruit">
+                <span>採用エントリーへ進む</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="btn-glass" data-open-contact="business">
+                <span>制作のご依頼・ビジネス相談</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo">
+            <svg class="brand-logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="6" y="7" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.55"/>
+              <circle cx="20" cy="8.5" r="2" fill="currentColor"/>
+              <rect x="26" y="7" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.55"/>
+              <path d="M10 28a10 10 0 0 1 20 0" fill="#E63946"/>
+              <line x1="4" y1="28" x2="36" y2="28" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <span class="brand-logo__text">
+              <span class="brand-logo__jp">薄明スタジオ</span>
+              <span class="brand-logo__en">HAKUMEI STUDIO</span>
+            </span>
+          </a>
+          <p class="footer-brand__copy">
+            〒167-0043 東京都杉並区上荻 1-14-8 薄明ビル 3F–5F<br>
+            TEL: 03-5555-0124（代表・平日 10:00–19:00）
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 class="mono">CONTENTS</h4>
+            <ul>
+              <li><a href="#works">作品一覧</a></li>
+              <li><a href="#craft">作画と哲学</a></li>
+              <li><a href="#about">スタジオ概要</a></li>
+              <li><a href="#news">お知らせ</a></li>
+              <li><a href="#recruit">採用情報</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">OFFICIAL SNS</h4>
+            <ul>
+              <li><a href="#hero" data-toast="公式 X (@hakumei_studio) へ接続するデモリンクです">X (Twitter) ↗</a></li>
+              <li><a href="#hero" data-open-pv="true">YouTube 公式チャンネル ↗</a></li>
+              <li><a href="#hero" data-toast="公式 Instagram (@hakumei.anime) へ接続するデモリンクです">Instagram ↗</a></li>
+              <li><a href="#hero" data-toast="薄明スタジオ 公式オンラインストアのデモリンクです">Official Store ↗</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">INQUIRY</h4>
+            <ul>
+              <li><button type="button" class="footer-link-btn" data-open-contact="business">制作のご相談</button></li>
+              <li><button type="button" class="footer-link-btn" data-open-contact="recruit">採用エントリー</button></li>
+              <li><button type="button" class="footer-link-btn" data-toast="プライバシーポリシー：ご入力いただいた情報はSSL暗号化の上で厳重に管理いたします。">プライバシーポリシー</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="mono">© 2026 HAKUMEI STUDIO Inc. All Rights Reserved.</p>
+        <a href="#hero" class="back-top mono" aria-label="ページ上部へ戻る">
+          <span>BACK TO TOP</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: WORK DETAIL MODAL
+  ===================================================================== -->
+  <div class="modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="workModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--wide">
+      <button type="button" class="modal__close" data-close-modal aria-label="閉じる">✕</button>
+      <div class="work-modal-layout">
+        <div class="work-modal__visual">
+          <img id="workModalImg" src="" alt="">
+          <div class="work-modal__badges">
+            <span class="badge-vermilion" id="workModalCategory"></span>
+            <span class="mono work-modal__year" id="workModalYear"></span>
+          </div>
+        </div>
+        <div class="work-modal__body">
+          <p class="mono work-modal__en" id="workModalEn"></p>
+          <h3 class="work-modal__title" id="workModalTitle"></h3>
+          <p class="work-modal__tagline" id="workModalTagline"></p>
+          <p class="work-modal__synopsis" id="workModalSynopsis"></p>
+
+          <dl class="work-modal__credits" id="workModalCredits"></dl>
+
+          <div class="work-modal__actions">
+            <button type="button" class="btn-primary" id="workModalPvBtn">
+              <span class="play-triangle" aria-hidden="true"></span>
+              <span>特報プレビュー再生</span>
+            </button>
+            <button type="button" class="btn-outline-dark" id="workModalCraftBtn">
+              <span>原画比較を見る</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: INTERACTIVE CINEMA PV / STORYBOARD PREVIEW MODAL
+  ===================================================================== -->
+  <div class="modal" id="pvModal" role="dialog" aria-modal="true" aria-labelledby="pvModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--cinema">
+      <div class="pv-header">
+        <div class="pv-header__title">
+          <span class="rec-dot"></span>
+          <span class="mono" id="pvModalTitle">HAKUMEI STUDIO 2026 SHOWREEL // PREVIEW</span>
+        </div>
+        <button type="button" class="modal__close modal__close--inline" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="pv-screen" id="pvScreen">
+        <video
+          id="pvVideo"
+          class="pv-screen__video"
+          src="https://media.haova.me/2026-designs/hakumei-studio/showreel.mp4"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: NEWS READER MODAL
+  ===================================================================== -->
+  <div class="modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--article">
+      <button type="button" class="modal__close" data-close-modal aria-label="閉じる">✕</button>
+      <div class="article-meta">
+        <time class="mono" id="newsModalDate"></time>
+        <span class="news-item__tag" id="newsModalTag"></span>
+      </div>
+      <h3 class="article-title" id="newsModalTitle"></h3>
+      <div class="article-body" id="newsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: CONTACT & RECRUITMENT ENTRY MODAL
+  ===================================================================== -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--form">
+      <button type="button" class="modal__close" data-close-modal aria-label="閉じる">✕</button>
+      <p class="section-kicker mono">CONTACT &amp; ENTRY</p>
+      <h3 class="form-modal-title" id="contactModalTitle">お問い合わせ・エントリー</h3>
+
+      <div class="form-tabs" role="tablist">
+        <button type="button" class="form-tab is-active" data-form-tab="business" role="tab" aria-selected="true">制作・ビジネスのご相談</button>
+        <button type="button" class="form-tab" data-form-tab="recruit" role="tab" aria-selected="false">採用エントリー</button>
+      </div>
+
+      <form class="studio-form" id="studioForm" novalidate>
+        <div class="form-group">
+          <label for="fName">お名前 <span class="req">必須</span></label>
+          <input type="text" id="fName" name="name" placeholder="例：山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label for="fEmail">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="fEmail" name="email" placeholder="example@hakumei-studio.jp" required>
+        </div>
+        <div class="form-group" id="fOrgGroup">
+          <label for="fOrg">貴社名・ご所属</label>
+          <input type="text" id="fOrg" name="org" placeholder="例：株式会社〇〇企画">
+        </div>
+        <div class="form-group is-hidden" id="fRoleGroup">
+          <label for="fRole">希望職種</label>
+          <select id="fRole" name="role">
+            <option value="アニメーター（原画・動画）">アニメーター（原画・動画）</option>
+            <option value="美術・背景アーティスト">美術・背景アーティスト</option>
+            <option value="撮影・コンポジター / 3DCG">撮影・コンポジター / 3DCG</option>
+            <option value="制作進行・プロデューサー候補">制作進行・プロデューサー候補</option>
+          </select>
+        </div>
+        <div class="form-group is-hidden" id="fPortfolioGroup">
+          <label for="fPortfolio">ポートフォリオ / デモリール URL</label>
+          <input type="url" id="fPortfolio" name="portfolio" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label for="fMessage">お問い合わせ内容・自己PR <span class="req">必須</span></label>
+          <textarea id="fMessage" name="message" rows="4" placeholder="企画の概要やスケジュール、ご応募の動機などをご記入ください。" required></textarea>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn-primary btn-full">内容を送信する</button>
+      </form>
+
+      <div class="form-success is-hidden" id="formSuccess">
+        <div class="form-success__icon" aria-hidden="true">✓</div>
+        <h4>送信が完了いたしました</h4>
+        <p>お問い合わせありがとうございます。担当スタッフより3営業日以内にご返信いたします。</p>
+        <button type="button" class="btn-outline-sm" data-close-modal>サイトへ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
